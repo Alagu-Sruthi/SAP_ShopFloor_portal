@@ -1,0 +1,77 @@
+{
+  "LoginSet": [
+    { "Userid": "DDIC", "Password": "1234" }
+  ],
+  "DashboardSet": [
+    {
+      "Id": "1",
+      "PlannedOrdersMonth": 120,
+      "ProdOrdersMonth": 85,
+      "PlannedOrdersYear": 1500,
+      "ProdOrdersYear": 1100,
+      "CompletionRate": 75,
+      "TotalDelay": 5
+    }
+  ],
+  "PlannedOrderSet": [
+    {
+      "OrderNo": "PLN001",
+      "Material": "MAT-001",
+      "Quantity": 100,
+      "StartDate": "2026-05-10T00:00:00",
+      "EndDate": "2026-05-15T00:00:00",
+      "Status": "CRTD",
+      "Plant": "1000",
+      "Priority": "High"
+    },
+    {
+      "OrderNo": "PLN002",
+      "Material": "MAT-002",
+      "Quantity": 500,
+      "StartDate": "2026-05-12T00:00:00",
+      "EndDate": "2026-05-20T00:00:00",
+      "Status": "REL",
+      "Plant": "2000",
+      "Priority": "Medium"
+    }
+  ],
+  "ProdOrderSet": [
+    {
+      "OrderNo": "PRD1001",
+      "Material": "MAT-001",
+      "Quantity": 100,
+      "StartDate": "2026-05-01T00:00:00",
+      "EndDate": "2026-05-05T00:00:00",
+      "Status": "Completed",
+      "Plant": "1000",
+      "Priority": "High"
+    },
+    {
+      "OrderNo": "PRD1002",
+      "Material": "MAT-003",
+      "Quantity": 250,
+      "StartDate": "2026-05-06T00:00:00",
+      "EndDate": "2026-05-10T00:00:00",
+      "Status": "In Progress",
+      "Plant": "1000",
+      "Priority": "High"
+    },
+    {
+      "OrderNo": "PRD1003",
+      "Material": "MAT-004",
+      "Quantity": 300,
+      "StartDate": "2026-05-08T00:00:00",
+      "EndDate": "2026-05-09T00:00:00",
+      "Status": "Delayed",
+      "Plant": "2000",
+      "Priority": "Low"
+    }
+  ],
+  "ChartData": [
+    { "Month": "Jan", "Planned": 120, "Produced": 100 },
+    { "Month": "Feb", "Planned": 130, "Produced": 110 },
+    { "Month": "Mar", "Planned": 150, "Produced": 140 },
+    { "Month": "Apr", "Planned": 100, "Produced": 95 },
+    { "Month": "May", "Planned": 180, "Produced": 120 }
+  ]
+}

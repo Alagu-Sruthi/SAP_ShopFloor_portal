@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.Login"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page showHeader="false" class="loginPage">
+        <FlexBox height="100%" justifyContent="Center" alignItems="Center" class="loginPageWrapper">
+
+            <!-- The card -->
+            <VBox class="loginCard">
+
+                <!-- TOP: Hero illustration panel -->
+                <VBox class="loginHeroPanel" justifyContent="End" alignItems="End">
+                    <Button text="Shop Floor Portal" class="loginCreateBtn" type="Reject" enabled="false"/>
+                </VBox>
+
+                <!-- BOTTOM: White form panel -->
+                <VBox class="loginFormPanel" alignItems="Center">
+
+                    <Title text="WELCOME!" level="H1" titleStyle="H1" class="loginWelcomeTitle"/>
+                    <Text text="Sign in to access the Shop Floor Portal" class="loginWelcomeSubtitle"/>
+
+                    <!-- User ID field - full width input -->
+                    <Input id="userIdInput"
+                           placeholder="&#xe20d;  SAP User ID"
+                           submit=".onLogin"
+                           class="loginInput" />
+
+                    <!-- Password field - full width input -->
+                    <Input id="passwordInput"
+                           type="Password"
+                           placeholder="&#xe1fb;  Password"
+                           submit=".onLogin"
+                           class="loginInput" />
+
+                    <!-- Remember + Forgot -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="loginOptionsRow">
+                        <CheckBox id="rememberMeCheck" text="Remember me" class="loginRemember"/>
+                        <Link text="Forgot your password?" class="loginForgotLink"/>
+                    </HBox>
+
+                    <!-- Sign In Button -->
+                    <Button id="loginBtn"
+                            text="SIGN IN  →"
+                            type="Emphasized"
+                            press=".onLogin"
+                            class="loginSignInBtn"/>
+
+                    <Text text="Powered by SAP UI5  ·  Kaar Technologies" class="loginFooterText"/>
+                </VBox>
+            </VBox>
+
+        </FlexBox>
+    </Page>
+</mvc:View>

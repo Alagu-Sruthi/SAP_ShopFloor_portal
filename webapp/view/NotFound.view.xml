@@ -1,0 +1,11 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.NotFound"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <MessagePage
+        title="Page Not Found"
+        text="The page you are looking for does not exist."
+        description="Please check the URL or return to the dashboard."
+        showNavButton="true"
+        navButtonPress=".onNavBack" />
+</mvc:View>

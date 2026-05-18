@@ -1,0 +1,124 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.ProductionOrders"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page title="Production Orders" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button icon="sap-icon://excel-attachment" press=".onExportExcel" tooltip="Export to Excel"/>
+        </headerContent>
+        <content>
+            <VBox class="sapUiContentPadding">
+                <Table id="productionOrdersTable"
+                       items="{
+                           path: '/ProdOrderSet',
+                           parameters: { operationMode: 'Server' }
+                       }"
+                       growing="true"
+                       growingThreshold="25"
+                       growingScrollToLoad="true"
+                       busyIndicatorDelay="0"
+                       width="100%"
+                       class="plannedOrdersTable">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Production Orders" level="H2" class="tableHeaderTitle"/>
+                            <ToolbarSpacer/>
+                            <SearchField id="searchField"
+                                         width="280px"
+                                         search=".onSearch"
+                                         placeholder="Search by Order No or Material..."/>
+                            <Button icon="sap-icon://sort"
+                                    press=".onSort"
+                                    tooltip="Sort"
+                                    type="Transparent"/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column width="8rem">
+                            <Text text="Order No" />
+                        </Column>
+                        <Column>
+                            <Text text="Material" />
+                        </Column>
+                        <Column hAlign="End" width="6rem">
+                            <Text text="Qty" />
+                        </Column>
+                        <Column width="4rem" hAlign="Center">
+                            <Text text="UoM" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="9rem">
+                            <Text text="Start Date" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="9rem">
+                            <Text text="End Date" />
+                        </Column>
+                        <Column hAlign="Center" width="8rem">
+                            <Text text="Duration" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Active" press=".onItemPress" class="plannedOrderRow">
+                            <cells>
+                                <!-- Aufnr: Production Order Number -->
+                                <ObjectIdentifier title="{Aufnr}" class="orderIdCell"/>
+
+                                <!-- Matnr: Material Number -->
+                                <Text text="{Matnr}" />
+
+                                <!-- Psmng: Order Quantity -->
+                                <ObjectNumber
+                                    number="{
+                                        path: 'Psmng',
+                                        type: 'sap.ui.model.type.Float',
+                                        formatOptions: { maxFractionDigits: 3 }
+                                    }"
+                                    state="Information"
+                                    emphasized="false"/>
+
+                                <!-- Meins: Unit of Measure -->
+                                <Text text="{Meins}" />
+
+                                <!-- Gstrp: Scheduled Start Date -->
+                                <Text text="{
+                                    path: 'Gstrp',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { pattern: 'dd MMM yyyy' }
+                                }" />
+
+                                <!-- Gltrp: Scheduled Finish Date -->
+                                <Text text="{
+                                    path: 'Gltrp',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { pattern: 'dd MMM yyyy' }
+                                }" />
+
+                                <!-- Duration: computed from start and finish dates -->
+                                <ObjectStatus
+                                    text="{
+                                        parts: ['Gstrp','Gltrp'],
+                                        formatter: '.formatter.calcDuration'
+                                    }"
+                                    state="{
+                                        parts: ['Gstrp','Gltrp'],
+                                        formatter: '.formatter.durationState'
+                                    }"
+                                    icon="{
+                                        parts: ['Gstrp','Gltrp'],
+                                        formatter: '.formatter.durationIcon'
+                                    }"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                    <noData>
+                        <IllustratedMessage
+                            illustrationType="sapIllus-NoData"
+                            title="No Production Orders Found"
+                            description="Try adjusting your search criteria." />
+                    </noData>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

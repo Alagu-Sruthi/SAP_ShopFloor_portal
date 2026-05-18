@@ -1,0 +1,175 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "shopfloor.portal",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/SAP/ZPP_SHOP_ODATA_ASB_SRV_01/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://factory",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "rootView": {
+      "viewName": "shopfloor.portal.view.RootApp",
+      "type": "XML",
+      "async": true,
+      "id": "rootApp"
+    },
+    "dependencies": {
+      "minUI5Version": "1.96.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.viz": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "shopfloor.portal.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "shopfloor.portal.view",
+        "controlAggregation": "pages",
+        "controlId": "rootApp",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Login",
+          "pattern": "",
+          "target": ["TargetLogin"]
+        },
+        {
+          "name": "Dashboard",
+          "pattern": "dashboard",
+          "target": ["TargetApp", "TargetDashboard"]
+        },
+        {
+          "name": "PlannedOrders",
+          "pattern": "planned-orders",
+          "target": ["TargetApp", "TargetPlannedOrders"]
+        },
+        {
+          "name": "ProductionOrders",
+          "pattern": "production-orders",
+          "target": ["TargetApp", "TargetProductionOrders"]
+        },
+        {
+          "name": "NotFound",
+          "pattern": ":all*:",
+          "target": ["TargetApp", "TargetNotFound"]
+        }
+      ],
+      "targets": {
+        "TargetLogin": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Login",
+          "viewName": "Login"
+        },
+        "TargetApp": {
+          "viewType": "XML",
+          "transition": "fade",
+          "clearControlAggregation": false,
+          "viewId": "App",
+          "viewName": "App",
+          "controlId": "rootApp",
+          "controlAggregation": "pages"
+        },
+        "TargetDashboard": {
+          "viewType": "XML",
+          "viewId": "Dashboard",
+          "viewName": "Dashboard",
+          "controlId": "appContainer",
+          "controlAggregation": "pages",
+          "parent": "TargetApp"
+        },
+        "TargetPlannedOrders": {
+          "viewType": "XML",
+          "viewId": "PlannedOrders",
+          "viewName": "PlannedOrders",
+          "controlId": "appContainer",
+          "controlAggregation": "pages",
+          "parent": "TargetApp"
+        },
+        "TargetProductionOrders": {
+          "viewType": "XML",
+          "viewId": "ProductionOrders",
+          "viewName": "ProductionOrders",
+          "controlId": "appContainer",
+          "controlAggregation": "pages",
+          "parent": "TargetApp"
+        },
+        "TargetNotFound": {
+          "viewType": "XML",
+          "transition": "show",
+          "clearControlAggregation": false,
+          "viewId": "NotFound",
+          "viewName": "NotFound",
+          "controlId": "appContainer",
+          "controlAggregation": "pages",
+          "parent": "TargetApp"
+        }
+      }
+    }
+  }
+}

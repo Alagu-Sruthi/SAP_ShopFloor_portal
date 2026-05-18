@@ -1,0 +1,86 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.Dashboard"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:viz.data="sap.viz.ui5.data"
+    displayBlock="true">
+    <Page title="{i18n>dashboardTitle}" class="sapUiContentPadding">
+        <!-- Generic KPIs / Microcharts -->
+        <l:Grid defaultSpan="XL3 L3 M6 S12" class="sapUiSmallMarginBottom">
+            <GenericTile class="animatedTile sapUiTinyMarginTop" header="Planned Orders" subheader="Month to Date" press=".onTilePress('PlannedOrders')">
+                <TileContent unit="Orders">
+                    <NumericContent value="{mock>/DashboardSet/0/PlannedOrdersMonth}" icon="sap-icon://order-status" valueColor="Good" />
+                </TileContent>
+            </GenericTile>
+            
+            <GenericTile class="animatedTile sapUiTinyMarginTop" header="Production Orders" subheader="Month to Date" press=".onTilePress('ProductionOrders')">
+                <TileContent unit="Orders">
+                    <NumericContent value="{mock>/DashboardSet/0/ProdOrdersMonth}" icon="sap-icon://factory" valueColor="Good" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile class="animatedTile sapUiTinyMarginTop" header="Planned Orders" subheader="Year to Date" press=".onTilePress('PlannedOrders')">
+                <TileContent unit="Orders">
+                    <NumericContent value="{mock>/DashboardSet/0/PlannedOrdersYear}" icon="sap-icon://order-status" valueColor="Neutral" />
+                </TileContent>
+            </GenericTile>
+            
+            <GenericTile class="animatedTile sapUiTinyMarginTop" header="Production Orders" subheader="Year to Date" press=".onTilePress('ProductionOrders')">
+                <TileContent unit="Orders">
+                    <NumericContent value="{mock>/DashboardSet/0/ProdOrdersYear}" icon="sap-icon://factory" valueColor="Neutral" />
+                </TileContent>
+            </GenericTile>
+        </l:Grid>
+
+        <!-- Charts Section -->
+        <l:Grid defaultSpan="XL6 L6 M12 S12">
+            <!-- Line Chart: Trend -->
+            <VBox class="glassCard">
+                <Title text="Production Trend" class="sapUiSmallMarginBottom"/>
+                <viz:VizFrame id="trendChart" uiConfig="{applicationSet:'fiori'}" height="300px" width="100%" vizType="line">
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{mock>/ChartData}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition name="Month" value="{mock>Month}" />
+                            </viz.data:dimensions>
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition name="Planned" value="{mock>Planned}" />
+                                <viz.data:MeasureDefinition name="Produced" value="{mock>Produced}" />
+                            </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+                    <viz:feeds>
+                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Planned,Produced" />
+                        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Month" />
+                    </viz:feeds>
+                </viz:VizFrame>
+            </VBox>
+
+            <!-- Column Chart: Comparison -->
+            <VBox class="glassCard">
+                <Title text="Planned vs Produced" class="sapUiSmallMarginBottom"/>
+                <viz:VizFrame id="comparisonChart" uiConfig="{applicationSet:'fiori'}" height="300px" width="100%" vizType="column">
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{mock>/ChartData}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition name="Month" value="{mock>Month}" />
+                            </viz.data:dimensions>
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition name="Planned" value="{mock>Planned}" />
+                                <viz.data:MeasureDefinition name="Produced" value="{mock>Produced}" />
+                            </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+                    <viz:feeds>
+                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Planned,Produced" />
+                        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Month" />
+                    </viz:feeds>
+                </viz:VizFrame>
+            </VBox>
+        </l:Grid>
+    </Page>
+</mvc:View>

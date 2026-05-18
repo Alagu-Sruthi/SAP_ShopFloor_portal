@@ -1,0 +1,151 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.PlannedOrders"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page title="Planned Orders" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button icon="sap-icon://excel-attachment" press=".onExportExcel" tooltip="Export to Excel"/>
+        </headerContent>
+        <content>
+            <VBox class="sapUiContentPadding">
+                <Table id="plannedOrdersTable"
+                       items="{
+                           path: '/PlannedOrderSet',
+                           parameters: { operationMode: 'Server' }
+                       }"
+                       growing="true"
+                       growingThreshold="25"
+                       growingScrollToLoad="true"
+                       busyIndicatorDelay="0"
+                       width="100%"
+                       class="plannedOrdersTable">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Planned Orders" level="H2" class="tableHeaderTitle"/>
+                            <ToolbarSpacer/>
+                            <SearchField id="searchField"
+                                         width="280px"
+                                         search=".onSearch"
+                                         placeholder="Search by Order No or Material..."/>
+                            <Button icon="sap-icon://sort"
+                                    press=".onSort"
+                                    tooltip="Sort"
+                                    type="Transparent"/>
+                            <Button icon="sap-icon://filter"
+                                    press=".onFilter"
+                                    tooltip="Filter by Order Type"
+                                    type="Transparent"/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column width="9rem">
+                            <Text text="Planned Order" />
+                        </Column>
+                        <Column width="12rem">
+                            <Text text="Material" />
+                        </Column>
+                        <Column hAlign="End" width="8rem">
+                            <Text text="Quantity" />
+                        </Column>
+                        <Column width="6rem" hAlign="Center">
+                            <Text text="UoM" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="10rem">
+                            <Text text="Start Date" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="10rem">
+                            <Text text="End Date" />
+                        </Column>
+                        <Column width="7rem">
+                            <Text text="Plant" />
+                        </Column>
+                        <Column width="7rem">
+                            <Text text="MRP Ctrl" />
+                        </Column>
+                        <Column width="8rem" hAlign="Center">
+                            <Text text="Order Type" />
+                        </Column>
+                        <Column width="9rem" hAlign="Center">
+                            <Text text="Procurement" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Active" press=".onItemPress" class="plannedOrderRow">
+                            <cells>
+                                <!-- Plnum: Planned Order Number -->
+                                <ObjectIdentifier title="{Plnum}" class="orderIdCell"/>
+
+                                <!-- Matnr: Material Number -->
+                                <Text text="{Matnr}" />
+
+                                <!-- Gsmng: Total Planned Quantity -->
+                                <ObjectNumber
+                                    number="{
+                                        path: 'Gsmng',
+                                        type: 'sap.ui.model.type.Float',
+                                        formatOptions: { decimalsAsInteger: true, maxFractionDigits: 3 }
+                                    }"
+                                    state="Information"
+                                    emphasized="false"/>
+
+                                <!-- Meins: Unit of Measure -->
+                                <Text text="{Meins}" />
+
+                                <!-- Psttr: Planned Start Date -->
+                                <Text text="{
+                                    path: 'Psttr',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { pattern: 'dd MMM yyyy' }
+                                }" />
+
+                                <!-- Pedtr: Planned End Date -->
+                                <Text text="{
+                                    path: 'Pedtr',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { pattern: 'dd MMM yyyy' }
+                                }" />
+
+                                <!-- Plwrk: Planning Plant -->
+                                <Text text="{Plwrk}" />
+
+                                <!-- Dispo: MRP Controller -->
+                                <Text text="{Dispo}" />
+
+                                <!-- Paart: Order Type - with colored badge -->
+                                <ObjectStatus
+                                    text="{Paart}"
+                                    state="{
+                                        path: 'Paart',
+                                        formatter: '.formatter.orderTypeState'
+                                    }"/>
+
+                                <!-- Beskz: Procurement Type badge -->
+                                <ObjectStatus
+                                    text="{
+                                        path: 'Beskz',
+                                        formatter: '.formatter.procurementText'
+                                    }"
+                                    icon="{
+                                        path: 'Beskz',
+                                        formatter: '.formatter.procurementIcon'
+                                    }"
+                                    state="{
+                                        path: 'Beskz',
+                                        formatter: '.formatter.procurementState'
+                                    }"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                    <noData>
+                        <IllustratedMessage
+                            illustrationType="sapIllus-NoData"
+                            title="No Planned Orders Found"
+                            description="Try adjusting your search or filter criteria." />
+                    </noData>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

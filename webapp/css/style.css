@@ -1,0 +1,467 @@
+/* ============================================================
+   SHOP FLOOR PORTAL — PREMIUM UI STYLESHEET
+   Theme: Purple card login + enterprise shell
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ---- Global ---- */
+.sapUiBody {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.sapMPage > .sapMPageInner {
+    background: transparent !important;
+}
+
+/* ============================================================
+   PLANNED ORDERS TABLE
+   ============================================================ */
+
+/* Page background */
+.sapMPage.plannedOrdersPage > .sapMPageInner {
+    background: #f8f5ff !important;
+}
+
+/* Table header toolbar */
+.plannedOrdersTable .sapMListHdr {
+    background: #ffffff !important;
+    border-bottom: 2px solid #7c3aed !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.tableHeaderTitle .sapMTitle {
+    color: #3b0764 !important;
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+}
+
+/* Table container */
+.plannedOrdersTable.sapMList {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 24px rgba(107,33,168,0.10) !important;
+    border: 1px solid #ede9fe !important;
+}
+
+/* Column headers */
+.plannedOrdersTable .sapMListTblHeaderCell {
+    background: #f5f0ff !important;
+    color: #6b21a8 !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #ddd6fe !important;
+    padding: 0.65rem 0.75rem !important;
+}
+
+/* Table rows */
+.plannedOrderRow.sapMLIB {
+    transition: background 0.15s ease !important;
+    border-bottom: 1px solid #f3f0ff !important;
+}
+
+.plannedOrderRow.sapMLIB:hover {
+    background: #faf5ff !important;
+    cursor: pointer;
+}
+
+/* Order number bold purple */
+.orderIdCell .sapMObjITitle {
+    color: #6b21a8 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+}
+
+/* ObjectNumber quantity cell */
+.plannedOrderRow .sapMObjNumberNumber {
+    font-weight: 600 !important;
+    color: #1e1b4b !important;
+}
+
+/* Growing button */
+.plannedOrdersTable .sapMGrowingList {
+    background: #f5f0ff !important;
+    color: #7c3aed !important;
+    font-weight: 600 !important;
+}
+
+/* ObjectStatus Pills */
+.sapMObjStatus {
+    padding: 4px 12px !important;
+    border-radius: 100px !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Success - Green Pill */
+.sapMObjStatusSuccess {
+    background: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid #10b981 !important;
+}
+
+/* Warning - Orange Pill */
+.sapMObjStatusWarning {
+    background: #fffbeb !important;
+    color: #d97706 !important;
+    border: 1px solid #f59e0b !important;
+}
+
+/* Error - Red Pill */
+.sapMObjStatusError {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #ef4444 !important;
+}
+
+/* None - Grey Pill (Same Day) */
+.sapMObjStatusNone {
+    background: #f3f4f6 !important;
+    color: #4b5563 !important;
+    border: 1px solid #9ca3af !important;
+}
+
+.sapMObjStatus .sapUiIcon {
+    margin-right: 6px !important;
+}
+
+
+
+
+/* ============================================================
+   LOGIN — FULL PAGE WRAPPER (purple → pink gradient)
+   ============================================================ */
+
+.loginPage > .sapMPageInner {
+    background: transparent !important;
+    overflow: hidden !important;
+}
+
+.loginPageWrapper {
+    min-width:  100vw;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #3b0764 0%, #6b21a8 35%, #a21caf 65%, #db2777 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating bokeh orbs */
+.loginPageWrapper::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%);
+    animation: bokeh1 12s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.loginPageWrapper::after {
+    content: '';
+    position: fixed;
+    bottom: -15%;
+    right: -10%;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 70%);
+    animation: bokeh1 16s ease-in-out infinite reverse;
+    pointer-events: none;
+}
+
+@keyframes bokeh1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(30px,-40px) scale(1.08); }
+}
+
+/* ============================================================
+   THE MAIN CARD
+   ============================================================ */
+
+.loginCard {
+    width: 480px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12);
+    animation: cardDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes cardDrop {
+    from { opacity: 0; transform: translateY(50px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* ---- TOP: Dark illustrated hero ---- */
+.loginHeroPanel {
+    width:  100%;
+    height: 220px;
+    background:
+        url('css/login-hero.png') center center / cover no-repeat,
+        linear-gradient(160deg, #1e0533 0%, #3b0764 40%, #4c1d95 80%, #1e0533 100%);
+    padding: 1rem 1.2rem !important;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.loginHeroPanel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.04));
+    pointer-events: none;
+}
+
+/* Badge pill */
+.loginCreateBtn.sapMBtn .sapMBtnInner {
+    background: #db2777 !important;
+    border:  none !important;
+    border-radius: 7px !important;
+    color:   #fff !important;
+    font-size:   0.76rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    height:  30px !important;
+    padding: 0 1rem !important;
+    box-shadow: 0 4px 14px rgba(219,39,119,0.5) !important;
+    position: relative;
+    z-index: 3;
+}
+
+/* ---- BOTTOM: White form panel ---- */
+.loginFormPanel {
+    background: #ffffff;
+    padding: 2.25rem 2.5rem 2rem !important;
+    gap: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* WELCOME! — purple */
+.loginWelcomeTitle .sapMTitle {
+    font-size:      2rem !important;
+    font-weight:    800 !important;
+    color:          #6b21a8 !important;   /* ← PURPLE */
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    text-align:     center !important;
+    margin-bottom:  0.25rem !important;
+    width: 100%;
+}
+
+.loginWelcomeSubtitle .sapMText {
+    font-size:     0.84rem !important;
+    color:         #a855f7 !important;   /* ← LIGHTER PURPLE */
+    text-align:    center !important;
+    margin-bottom: 1.8rem !important;
+    width: 100%;
+}
+
+/* ============================================================
+   INPUTS — full-width, properly aligned
+   ============================================================ */
+
+.loginInput {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+    display: block !important;
+}
+
+/* Outer SAP wrapper */
+.loginInput.sapMInputBase,
+.loginInput .sapMInputBase {
+    width: 100% !important;
+    border: 1.5px solid #e9d5ff !important;
+    border-radius: 10px !important;
+    background: #faf5ff !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* The actual <input> element */
+.loginInput .sapMInputBaseInner {
+    width:       100% !important;
+    box-sizing:  border-box !important;
+    background:  transparent !important;
+    border:      none !important;
+    outline:     none !important;
+    box-shadow:  none !important;
+    color:       #3b0764 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size:   0.92rem !important;
+    padding:     0 1rem !important;
+    height:      48px !important;
+    line-height: 48px !important;
+}
+
+.loginInput .sapMInputBaseInner::placeholder {
+    color:     #c4b5fd !important;
+    font-size: 0.875rem !important;
+}
+
+/* Focus ring — purple */
+.loginInput.sapMInputBaseFocused .sapMInputBase,
+.loginInput.sapMFocus .sapMInputBase,
+.loginInput.sapMInputBase:focus-within {
+    border-color: #7c3aed !important;
+    box-shadow:   0 0 0 3px rgba(124,58,237,0.18) !important;
+    background:   #fff !important;
+}
+
+/* ---- Remember + Forgot row ---- */
+.loginOptionsRow {
+    width: 100%;
+    margin-bottom: 1.5rem !important;
+}
+
+.loginRemember .sapMCbLabel {
+    font-size: 0.82rem !important;
+    color:     #7e22ce !important;
+}
+
+.loginForgotLink .sapMLnk {
+    font-size:       0.82rem !important;
+    color:           #a855f7 !important;
+    text-decoration: none !important;
+}
+
+.loginForgotLink .sapMLnk:hover {
+    color:           #6b21a8 !important;
+    text-decoration: underline !important;
+}
+
+/* ---- Sign In Button — full width, purple ---- */
+.loginSignInBtn.sapMBtn {
+    width:         100% !important;
+    margin-bottom: 1.6rem !important;
+}
+
+.loginSignInBtn.sapMBtn .sapMBtnInner {
+    background:      linear-gradient(135deg, #6b21a8 0%, #9333ea 100%) !important;
+    border:          none !important;
+    border-radius:   11px !important;
+    height:          50px !important;
+    font-size:       0.95rem !important;
+    font-weight:     700 !important;
+    letter-spacing:  0.08em !important;
+    color:           #ffffff !important;
+    box-shadow:      0 6px 22px rgba(107,33,168,0.45) !important;
+    transition:      all 0.25s cubic-bezier(0.22,1,0.36,1) !important;
+    overflow:        visible !important;
+    white-space:     nowrap !important;
+}
+
+.loginSignInBtn.sapMBtn:hover .sapMBtnInner {
+    background:  linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
+    box-shadow:  0 10px 32px rgba(107,33,168,0.6) !important;
+    transform:   translateY(-2px) !important;
+}
+
+.loginSignInBtn.sapMBtn:active .sapMBtnInner {
+    transform:  translateY(0) !important;
+    box-shadow: 0 3px 10px rgba(107,33,168,0.4) !important;
+}
+
+/* ---- Footer ---- */
+.loginFooterText .sapMText {
+    font-size:  0.74rem !important;
+    color:      #d8b4fe !important;
+    text-align: center !important;
+    width: 100%;
+}
+
+/* ============================================================
+   APP SHELL — TOOL PAGE (purple-themed)
+   ============================================================ */
+
+.sapTntToolHeader {
+    background:    #3b0764 !important;
+    border-bottom: 1px solid #6b21a8 !important;
+    box-shadow:    0 2px 12px rgba(0,0,0,0.4) !important;
+}
+
+.sapTntToolHeader .sapMTitle {
+    color:       #f3e8ff !important;
+    font-weight: 700 !important;
+}
+
+.sapTntToolHeader .sapMBtn .sapMBtnIcon,
+.sapTntToolHeader .sapMBtn .sapMBtnInner {
+    color: #e9d5ff !important;
+}
+
+.sapTntSideNavigation {
+    background:   #2e1065 !important;
+    border-right: 1px solid #4c1d95 !important;
+}
+
+.sapTntNavLI .sapTntNavLIItem {
+    border-radius: 8px !important;
+    margin:        3px 8px !important;
+    color:         #d8b4fe !important;
+    transition:    background 0.2s ease !important;
+}
+
+.sapTntNavLI .sapTntNavLIItem:hover {
+    background: rgba(167,85,247,0.15) !important;
+}
+
+.sapTntNavLI .sapTntNavLIItemSelected {
+    background:  rgba(167,85,247,0.25) !important;
+    border-left: 3px solid #a855f7 !important;
+}
+
+/* ============================================================
+   DASHBOARD TILES & CHART CARDS
+   ============================================================ */
+
+.animatedTile {
+    transition:    transform 0.3s ease, box-shadow 0.3s ease !important;
+    border-radius: 12px !important;
+    cursor:        pointer !important;
+}
+
+.animatedTile:hover {
+    transform:  translateY(-6px) !important;
+    box-shadow: 0 16px 40px rgba(107,33,168,0.22) !important;
+}
+
+.glassCard {
+    background:    #ffffff !important;
+    border-radius: 14px !important;
+    border:        1px solid #ede9fe !important;
+    padding:       1.5rem !important;
+    box-shadow:    0 4px 24px rgba(107,33,168,0.08) !important;
+    transition:    box-shadow 0.25s ease !important;
+}
+
+.glassCard:hover {
+    box-shadow: 0 8px 40px rgba(107,33,168,0.18) !important;
+}
+
+/* ============================================================
+   RESPONSIVE — mobile single column
+   ============================================================ */
+
+@media (max-width: 540px) {
+    .loginCard {
+        width:         95vw !important;
+        border-radius: 16px !important;
+    }
+
+    .loginFormPanel {
+        padding: 1.75rem 1.25rem 1.5rem !important;
+    }
+}

@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="shopfloor.portal.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button id="sideNavigationToggleButton"
+                        icon="sap-icon://menu2"
+                        type="Transparent"
+                        tooltip="{i18n>menuTooltip}"
+                        press=".onSideNavButtonPress" />
+                <Title text="{i18n>appTitle}" />
+                <ToolbarSpacer />
+                <Button icon="sap-icon://color-fill"
+                        type="Transparent"
+                        tooltip="{i18n>themeToggleTooltip}"
+                        press=".onThemeToggle" />
+                <Button icon="sap-icon://log"
+                        type="Transparent"
+                        tooltip="{i18n>logoutTooltip}"
+                        press=".onLogout" />
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" itemSelect=".onItemSelect">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem text="{i18n>dashboardTitle}" icon="sap-icon://barchart" key="Dashboard" />
+                    <tnt:NavigationListItem text="{i18n>plannedOrdersTitle}" icon="sap-icon://order-status" key="PlannedOrders" />
+                    <tnt:NavigationListItem text="{i18n>productionOrdersTitle}" icon="sap-icon://factory" key="ProductionOrders" />
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <App id="appContainer" />
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>
